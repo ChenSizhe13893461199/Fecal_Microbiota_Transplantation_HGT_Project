@@ -2,7 +2,7 @@
 # add_species.sh - Add recipient and donor species information to HGT results
 
 # Configuration
-KRAKEN2_DB="kracken2/"
+KRAKEN2_DB="reference_data_base/"
 TAXKIT_DATA="tax/"
 
 # Check required tools
