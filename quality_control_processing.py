@@ -1,22 +1,4 @@
 # -*- coding: utf-8 -*-
-"""
-quality_control_processing.py
-
-Aggregates HGT events across all FMT samples, applies an edge-based
-judgment (0 or 1) using the corresponding pre-FMT recipient BLAST mapping,
-then filters records by species level (recipient_species must differ from
-donor_species; human species excluded).
-
-Only directories whose basename is "HGT1_filtered" are scanned.
-Any other directory (e.g. HGT1/, filter/, final/) is ignored.
-
-Each event is keyed by (recipient_base, donor_base). Since several genes
-may belong to the same event, the gene-level field (Gene_Description) is
-concatenated with " | ".
-
-Output:
-    <root_dir>/HGT_event_details.xlsx  (single sheet: "Overall")
-"""
 
 import os
 import re
