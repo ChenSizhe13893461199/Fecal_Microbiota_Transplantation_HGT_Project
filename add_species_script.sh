@@ -43,7 +43,7 @@ mkdir -p final
 for i in "${!pre_samples[@]}"; do
     post="${post_samples[i]}"
     donor="${donor_samples[i]}"
-    pre="${pre_samples[i]}"          # MOD 0: 需要 pre 变量
+    pre="${pre_samples[i]}"          
     echo "========================================="
     echo "Processing sample: $post (Donor: $donor, Pre: $pre)"
 
