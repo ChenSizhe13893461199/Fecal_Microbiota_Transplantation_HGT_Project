@@ -122,7 +122,7 @@ def calculate_judgment(rec_base_with_coord, pure_rec_base, pre_recipient_str):
         rec_base_with_coord.rsplit('_', 1)[-1], sep='-'
     )
     if None in (rec_start, rec_end, len_rec):
-        return 1
+        return 0
 
     if rec_start < rec_end:
         rec_left = (rec_start == 1)
@@ -139,17 +139,17 @@ def calculate_judgment(rec_base_with_coord, pure_rec_base, pre_recipient_str):
 
     pre_parts = pre_recipient_str.rsplit('_', 2)
     if len(pre_parts) != 3:
-        return 1
+        return 0
     pre_base = pre_parts[0]
     pre_start, pre_end = parse_coordinate_pair(
         f"{pre_parts[1]}_{pre_parts[2]}", sep='_'
     )
     if pre_start is None or pre_end is None:
-        return 1
+        return 0
 
     len_pre = extract_length_from_base(pre_base)
     if len_pre is None:
-        return 1
+        return 0
 
     pre_left = (pre_start == 1)
     pre_right = (pre_end == len_pre)
