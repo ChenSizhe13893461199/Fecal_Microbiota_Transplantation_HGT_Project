@@ -151,8 +151,12 @@ def calculate_judgment(rec_base_with_coord, pure_rec_base, pre_recipient_str):
     if len_pre is None:
         return 0
 
-    pre_left = (pre_start == 1)
-    pre_right = (pre_end == len_pre)
+    if pre_start < pre_end:
+        pre_left  = (pre_start == 1)
+        pre_right = (pre_end == len_pre)
+    else:
+        pre_left  = (pre_start == len_pre)
+        pre_right = (pre_end == 1)
 
     if not pre_left and not pre_right:
         return 1
