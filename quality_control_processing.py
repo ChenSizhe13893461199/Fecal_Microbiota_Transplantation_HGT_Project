@@ -152,27 +152,26 @@ def calculate_judgment(rec_base_with_coord, pure_rec_base, pre_recipient_str):
         return 0
 
     if pre_start < pre_end:
-        pre_left  = (pre_start == 1)
+        pre_left = (pre_start == 1)
         pre_right = (pre_end == len_pre)
     else:
-        pre_left  = (pre_start == len_pre)
+        pre_left = (pre_start == len_pre)
         pre_right = (pre_end == 1)
 
     if not pre_left and not pre_right:
         return 1
 
-    if pre_start < pre_end:
-        if rec_left and pre_left:
+    
+    if rec_left and pre_left:
             return 0
-        if rec_right and pre_right:
+    if rec_right and pre_right:
             return 0
-        return 1
-    else:
-        if rec_left and pre_right:
+
+    if rec_left and pre_right:
             return 0
-        if rec_right and pre_left:
+    if rec_right and pre_left:
             return 0
-        return 1
+    return 1
 
 
 def get_pre_recipient(blast_file_path, query_pure_base):
